@@ -1,0 +1,195 @@
+:root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #222;
+      --muted: #64748b;
+      --accent: #6c3cff;
+      --accent-2: #00c2ff;
+      --shadow: rgba(15, 23, 42, .12);
+    }
+    :root.dark {
+      --bg: #0e1016;
+      --card: #121520;
+      --text: #e8ecf4;
+      --muted: #9aa4b2;
+      --accent: #9a6bff;
+      --accent-2: #2fe6ff;
+      --shadow: rgba(0,0,0,.45);
+    }
+    * { box-sizing: border-box }
+    html, body { height: 100% }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial;
+      background: radial-gradient(1200px 800px at 50% -10%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 55%) , var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background .25s ease, color .25s ease;
+      overflow-x: hidden;
+    }
+    /* ===== Header with canvas background ===== */
+    header {
+      position: relative;
+      padding: 4.5rem 1rem 5.25rem;
+      text-align: center;
+      overflow: clip;
+    }
+    #fx {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+      opacity: .8;
+      filter: saturate(1.2);
+    }
+    .toolbar {
+      position: absolute; right: 1rem; top: 1rem;
+      display: flex; gap: .5rem; z-index: 2;
+    }
+    .btn {
+      appearance: none;
+      padding: .55rem .8rem;
+      border-radius: 10px;
+      border: 1px solid color-mix(in oklab, var(--text) 12%, transparent);
+      background: color-mix(in oklab, var(--card) 80%, transparent);
+      color: var(--text);
+      font-weight: 600; cursor: pointer;
+      box-shadow: 0 6px 18px var(--shadow);
+      transition: transform .08s ease, background .2s ease;
+      backdrop-filter: blur(6px);
+    }
+    .btn:hover { transform: translateY(-1px) }
+    .btn:active { transform: translateY(0) scale(.98) }
+    .title {
+      display: inline-grid;
+      gap: .35rem;
+    }
+    .title h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      letter-spacing: .4px;
+      color: transparent;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      white-space: nowrap;
+    }
+    .role {
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      white-space: nowrap;
+    }
+    .typewriter {
+      display: inline-block; border-right: 2px solid currentColor;
+      animation: caret .9s steps(1) infinite;
+    }
+    @keyframes caret { 50% { border-color: transparent } }
+    .subtitle { margin: .4rem 0 0; color: var(--muted) }
+    .pill {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .4rem .7rem; border-radius: 999px;
+      border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
+      background: color-mix(in oklab, var(--accent) 8%, var(--card));
+      box-shadow: 0 8px 24px var(--shadow);
+    }
+    .stack { display: inline-flex; gap: .35rem; flex-wrap: wrap; justify-content: center; margin-top: .8rem }
+    main { max-width: 1060px; margin: -2.2rem auto 2.5rem; padding: 0 1rem }
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in oklab, var(--bg) 70%, transparent);
+      border-bottom: 1px solid color-mix(in oklab, var(--text) 10%, transparent);
+      backdrop-filter: blur(8px);
+    }
+    .nav-list { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; list-style: none; margin: 0; padding: .6rem }
+    .nav-list a {
+      text-decoration: none; color: var(--text);
+      padding: .35rem .7rem; border-radius: 9px;
+      transition: color .2s ease, background .2s ease, transform .2s ease;
+    }
+    .nav-list a:hover { transform: translateY(-1px) }
+    .nav-list a.active, .nav-list a:hover { background: var(--card); color: var(--accent) }
+    section {
+      margin: 1.25rem 0 1.5rem; padding: 1.25rem 1.25rem 1.1rem;
+      background: var(--card); border-radius: 14px;
+      box-shadow: 0 14px 40px var(--shadow);
+      opacity: 0; transform: translateY(14px) scale(.98);
+      transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1);
+      will-change: opacity, transform, filter;
+    }
+    section.revealed { opacity: 1; transform: none }
+    h2 { margin: 0 0 .9rem; color: var(--accent) }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem }
+    .col-6 { grid-column: span 6 } .col-4 { grid-column: span 4 } .col-12 { grid-column: span 12 }
+    @media (max-width: 900px){ .col-6, .col-4 { grid-column: span 12 } }
+    /* Skill bars */
+    .skill { margin: .6rem 0 }
+    .skill .label { display: flex; justify-content: space-between; font-size: .95rem }
+    .bar {
+      height: 10px; border-radius: 999px; overflow: hidden; background: color-mix(in oklab, var(--text) 10%, transparent);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,.08);
+    }
+    .bar > i {
+      display: block; height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 1.2s cubic-bezier(.2,.8,.2,1);
+    }
+    /* Project cards */
+    .cards { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem }
+    .card {
+      grid-column: span 6; background: color-mix(in oklab, var(--card) 98%, transparent);
+      border: 1px solid color-mix(in oklab, var(--text) 10%, transparent);
+      padding: 1rem; border-radius: 12px; transition: transform .2s ease, box-shadow .2s ease;
+      will-change: transform;
+    }
+    .card:hover { transform: translateY(-4px) rotateX(2deg) rotateY(-2deg); box-shadow: 0 16px 44px var(--shadow) }
+    .card h3 { margin: .2rem 0 .5rem }
+    .card p { color: var(--muted); margin: 0 0 .6rem }
+    .card a { color: var(--accent); text-decoration: none }
+    .inline-badges { display: flex; gap: .4rem; flex-wrap: wrap }
+    .badge { font-size: .8rem; padding: .2rem .5rem; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent); background: color-mix(in oklab, var(--accent) 8%, var(--card)) }
+    /* Timeline */
+    .timeline { position: relative; padding-left: 1.25rem }
+    .timeline::before {
+      content: ""; position: absolute; left: .4rem; top: .35rem; bottom: .35rem; width: 2px; border-radius: 2px;
+      background: linear-gradient(var(--accent), var(--accent-2));
+      transform-origin: top; transform: scaleY(0);
+      transition: transform 1s cubic-bezier(.2,.8,.2,1);
+    }
+    .timeline.revealed::before { transform: scaleY(1) }
+    .tl-item { position: relative; margin: .8rem 0 .8rem 0; padding-left: 1rem }
+    .tl-item::before {
+      content: ""; position: absolute; left: -1px; top: .35rem;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--card); border: 2px solid var(--accent);
+      box-shadow: 0 2px 8px var(--shadow); transform: scale(.5); opacity: 0;
+      transition: transform .4s ease .1s, opacity .4s ease .1s;
+    }
+    .tl-item.revealed::before { transform: scale(1); opacity: 1 }
+    .tl-item h4 { margin: 0 0 .2rem }
+    /* Copyable + to-top */
+    .copyable { display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; padding: .25rem .55rem; border-radius: 8px }
+    .copyable:hover { background: color-mix(in oklab, var(--text) 8%, transparent) }
+    .copyable[data-copied="true"] { color: #19a34a }
+    .hint { color: var(--muted); font-size: .9rem }
+    .to-top {
+      position: fixed; right: 1rem; bottom: 1rem; padding: .65rem .85rem; border-radius: 999px; border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; cursor: pointer;
+      box-shadow: 0 16px 40px var(--shadow); transform: translateY(140%); transition: transform .25s ease;
+    }
+    .to-top.visible { transform: translateY(0) }
+    footer { text-align: center; background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #fff; padding: 1.1rem; margin-top: 2rem; border-top-left-radius: 14px; border-top-right-radius: 14px }
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important }
+    }
+    .project-img {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      margin: 0 auto 1rem auto;
+      border-radius: 14px;
+      box-shadow: 0 8px 32px var(--shadow);
+      object-fit: cover;
+      background: #fff;
+    }

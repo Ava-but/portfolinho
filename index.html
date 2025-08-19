@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="style.css">
+  <title>Портфоліо Володимира | Frontend-розробник</title>
+  
+</head>
+<body>
+  <header>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="toolbar">
+      <button class="btn" id="themeToggle" aria-label="Перемкнути тему">🌓 Тема</button>
+      <button class="btn" id="downloadCV" aria-label="Завантажити резюме PDF"> <a href=""></a>⬇️ Резюме</button>
+          <button class="btn" id="downloadCVV" aria-label="Завантажити резюме PDF"> <a href=""></a>⬇️ Resume</button>
+
+    </div>
+
+    <div class="title">
+      <h1>Володимир</h1>
+      <div class="subtitle">
+        <span class="pill">Працюю віддалено</span>
+        <span class="pill">Telegram: <a href="https://t.me/v0v_chik" target="_blank" rel="noopener">@v0v_chik</a></span>
+      </div>
+      <div class="stack">
+        <span class="pill">HTML</span><span class="pill">CSS / SCSS</span><span class="pill">Tailwind</span>
+        <span class="pill">JavaScript</span><span class="pill">Node (базово)</span><span class="pill">Figma</span>
+      </div>
+      <div style="margin-top:.9rem">
+        <span class="role"><span id="tw" class="typewriter">Frontend-розробник</span></span>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <ul class="nav-list">
+      <li><a href="#skills">Навички</a></li>
+      <li><a href="#projects">Проєкти</a></li>
+      <li><a href="#experience">Досвід</a></li>
+      <li><a href="#education">Освіта</a></li>
+      <li><a href="#languages">Мови</a></li>
+      <li><a href="#contacts">Контакти</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="skills">
+      <h2>Технічні навички</h2>
+      <div class="grid">
+        <div class="col-6">
+          <div class="skill"><div class="label"><span>HTML5</span><span>100%</span></div><div class="bar"><i data-target="100"></i></div></div>
+          <div class="skill"><div class="label"><span>CSS3 / SCSS</span><span>100%</span></div><div class="bar"><i data-target="100"></i></div></div>
+          <div class="skill"><div class="label"><span>JavaScript (ES6)</span><span>95%</span></div><div class="bar"><i data-target="95"></i></div></div>
+        </div>
+        <div class="col-6">
+          <div class="skill"><div class="label"><span>Tailwind CSS</span><span>70%</span></div><div class="bar"><i data-target="70"></i></div></div>
+          <div class="skill"><div class="label"><span>Node.js (базово)</span><span>60%</span></div><div class="bar"><i data-target="60"></i></div></div>
+          <div class="skill"><div class="label"><span>Figma</span><span>85%</span></div><div class="bar"><i data-target="85"></i></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Приклади проєктів</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Адаптивний лендінг</h3>
+          <a href="https://bookfor4you.netlify.app/" target="_blank" rel="noopener">
+            <img class="project-img" src="/Screenshot 2025-08-19 at 16-09-08 book4you - Читай мангу та книги онлайн.png" alt="book4you">
+          </a>
+          <div class="inline-badges">
+            <span class="badge">HTML</span>
+            <span class="badge">SCSS</span>
+            <span class="badge">JS</span>
+             <span class="badge">TailwindCSS</span>
+          </div>
+          <p>
+            <a href="https://bookfor4you.netlify.app/" target="_blank" rel="noopener">Демо</a>
+          </p>
+        </article>
+          <article class="card">
+          <h3>Адаптивний лендінг</h3>
+          <a href="https://avaaeva.netlify.app/" target="_blank" rel="noopener">
+            <img class="project-img" src="/Screenshot 2025-08-19 at 16-17-24 AEVA — Emotional Wellness for Women.png" alt="book4you">
+          </a>
+          <div class="inline-badges">
+            <span class="badge">HTML</span>
+            <span class="badge">CSS</span>
+            <span class="badge">JS</span>
+            <span class="badge">TailwindCSS</span>
+          </div>
+          <p>
+            <a href="https://avaaeva.netlify.app/" target="_blank" rel="noopener">Демо</a>
+          </p>
+        </article>  
+      </div>
+    </section>
+
+    <section id="experience" class="timeline">
+      <h2>Досвід роботи</h2>
+      <div class="tl-item">
+        <h4>Фріланс-проєкти <small>(2023 – теперішній час)</small></h4>
+        <ul>
+          <li>Верстав адаптивні сайти для клієнтів з різних країн</li>
+          <li>Створював лендінги, сайти-портфоліо, невеликі онлайн-магазини</li>
+          <li>Використовував Tailwind CSS та Sass для швидкої та гнучкої розробки</li>
+          <li>Працював за готовими дизайнами з Figma</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Освіта</h2>
+      <p>IT-академія </p>
+    </section>
+
+    <section id="languages">
+      <h2>Мови</h2>
+      <ul>
+        <li>Українська — рідна</li>
+        <li>Англійська — A1</li>
+        <li>Словацька — середній рівень</li>
+      </ul>
+    </section>
+
+    <section id="contacts">
+      <h2>Контакти</h2>
+      <p>
+        <span class="copyable" data-copy="@v0v_chik" role="button" tabindex="0" aria-label="Скопіювати Telegram">
+          📋 Telegram: <strong>@v0v_chik</strong>
+        </span>
+      </p>
+      <p>
+        <span class="copyable" data-copy="+380985135664" role="button" tabindex="0" aria-label="Скопіювати номер телефону">
+          📞 Телефон: <strong>+380985135664</strong>
+        </span>
+      </p>
+      <p class="hint">Клікніть, щоб скопіювати в буфер.</p>
+    </section>
+  </main>
+
+  <button class="to-top" id="toTop" aria-label="Вгору">↑</button>
+
+  <footer>
+    <p>© 2023 Володимир | Frontend-розробник</p>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
