@@ -27,7 +27,6 @@
       transition: background .25s ease, color .25s ease;
       overflow-x: hidden;
     }
-    /* ===== Header with canvas background ===== */
     header {
       position: relative;
       padding: 4.5rem 1rem 5.25rem;
@@ -121,7 +120,6 @@
     .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem }
     .col-6 { grid-column: span 6 } .col-4 { grid-column: span 4 } .col-12 { grid-column: span 12 }
     @media (max-width: 900px){ .col-6, .col-4 { grid-column: span 12 } }
-    /* Skill bars */
     .skill { margin: .6rem 0 }
     .skill .label { display: flex; justify-content: space-between; font-size: .95rem }
     .bar {
@@ -133,7 +131,6 @@
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       transition: width 1.2s cubic-bezier(.2,.8,.2,1);
     }
-    /* Project cards */
     .cards { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem }
     .card {
       grid-column: span 6; background: color-mix(in oklab, var(--card) 98%, transparent);
@@ -147,7 +144,6 @@
     .card a { color: var(--accent); text-decoration: none }
     .inline-badges { display: flex; gap: .4rem; flex-wrap: wrap }
     .badge { font-size: .8rem; padding: .2rem .5rem; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent); background: color-mix(in oklab, var(--accent) 8%, var(--card)) }
-    /* Timeline */
     .timeline { position: relative; padding-left: 1.25rem }
     .timeline::before {
       content: ""; position: absolute; left: .4rem; top: .35rem; bottom: .35rem; width: 2px; border-radius: 2px;
@@ -166,7 +162,6 @@
     }
     .tl-item.revealed::before { transform: scale(1); opacity: 1 }
     .tl-item h4 { margin: 0 0 .2rem }
-    /* Copyable + to-top */
     .copyable { display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; padding: .25rem .55rem; border-radius: 8px }
     .copyable:hover { background: color-mix(in oklab, var(--text) 8%, transparent) }
     .copyable[data-copied="true"] { color: #19a34a }
@@ -178,7 +173,6 @@
     }
     .to-top.visible { transform: translateY(0) }
     footer { text-align: center; background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #fff; padding: 1.1rem; margin-top: 2rem; border-top-left-radius: 14px; border-top-right-radius: 14px }
-    /* Reduced motion */
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important }
     }
@@ -193,3 +187,90 @@
       object-fit: cover;
       background: #fff;
     }
+    #soft-skills {
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 8px 32px var(--shadow);
+      margin: 1.5rem 0 2rem 0;
+      padding: 1.5rem 1.5rem 1.2rem 1.5rem;
+      transition: box-shadow .3s;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    #soft-skills h2 {
+      color: var(--accent);
+      margin-bottom: 1.1rem;
+      font-size: 2rem;
+      letter-spacing: .5px;
+      text-align: center;
+    }
+    
+    #soft-skills p {
+      color: var(--text);
+      font-size: 1.13rem;
+      line-height: 1.7;
+      margin: 0 0 1.1rem 0;
+      text-align: center;
+    }
+    
+    #soft-skills p:last-child {
+      margin-bottom: 0;
+    }
+    
+    @media (max-width: 600px) {
+      #soft-skills {
+        padding: 1rem .7rem;
+      }
+      #soft-skills h2 {
+        font-size: 1.3rem;
+      }
+      #soft-skills p {
+        font-size: 1rem;
+      }
+    }
+
+
+    #soft {
+  background: var(--card);
+  border-radius: 14px;
+  box-shadow: 0 8px 32px var(--shadow);
+  margin: 1.25rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1.1rem;
+  transition: box-shadow .3s;
+}
+
+#soft h2 {
+  color: var(--accent);
+  margin-bottom: .9rem;
+}
+
+#soft ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#soft li {
+  margin-bottom: .7rem;
+  padding-left: 1.6rem;
+  position: relative;
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+#soft li::before {
+  content: "💡";
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  font-size: 1.1rem;
+  opacity: 0.7;
+}
+
+#soft strong {
+  color: var(--accent);
+  font-weight: 600;
+}
